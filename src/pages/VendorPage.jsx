@@ -1,57 +1,36 @@
 import { Link, useParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import CategoryFilter from '../components/CategoryFilter.jsx'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
-function VendorMenu({ vendor, uid }) {
+function VendorView({ uid }) {
+  const { id } = useParams()
   const [saved, setSaved] = useLocalStorage(uid ? 'ce-category-' + uid : null, 'All')
+  const { vendor, menu, categories, active, loading, error } = useVendor(id, saved)
 
-  const categories = ['All', ...new Set(vendor.menu.map((item) => item.category))]
-  const active = categories.includes(saved) ? saved : 'All'
-  const visibleItems =
-    active === 'All'
-      ? vendor.menu
-      : vendor.menu.filter((item) => item.category === active)
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+  if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
+
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
 
   return (
     <>
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <CategoryFilter
-        categories={categories}
-        active={active}
-        onSelect={setSaved}
-      />
-      <MenuList items={visibleItems} />
+      <CategoryFilter categories={categories} active={active} onSelect={setSaved} />
+      <MenuList items={items} />
     </>
   )
 }
 
 function VendorPage() {
-  const { id } = useParams()
   const { user } = useAuth()
-  const { vendors, loading, error, reload } = useVendors()
-
-  if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  const vendor = vendors.find((v) => v.id === id)
-
-  if (!vendor) {
-    return (
-      <div className="card">
-        <h2>Vendor not found</h2>
-        <p className="muted">There is no vendor with the id "{id}".</p>
-        <Link to="/">Back to vendors</Link>
-      </div>
-    )
-  }
-
-  return <VendorMenu key={user ? user.uid : 'guest'} vendor={vendor} uid={user ? user.uid : null} />
+  return <VendorView key={user ? user.uid : 'guest'} uid={user ? user.uid : null} />
 }
 
 export default VendorPage

@@ -33,3 +33,9 @@
 - Tool(s): Claude
 - What I asked for: Creating the Firestore database, the services layer and seeding my vendors.json data I also asked for my personal feature (filter by category in the Firestore query)
 - One thing the AI got wrong and how I fixed it: Claude told me the orders collection did not exist yet, but my app was already showing the orders I had placed. The Firebase console page was just out of date. I refreshed it with F5 and the orders collection appeared.
+
+## Week 7
+- Tool(s): Claude
+- What I asked for: Help with the Week 7 lab, like setting up user roles, the vendor dashboard, menu and Firestore rules.
+- What I kept, changed or rejected, and why: I mostly followed the lab instructions and used the code provided and added some from claude
+- One thing the AI got wrong and how I fixed it: Claude first told me to use my admin account for testing, so the test showed allowed instead of denied. We fixed it by using a test student account.

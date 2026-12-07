@@ -1,3 +1,7 @@
+# CampusEats (BICS 3301)
+
+Firebase project ID: campuseats-f7b0f
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

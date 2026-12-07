@@ -23,3 +23,8 @@
 - What I asked for: Turning the app into pages with React Router (layout, vendor page, cart, orders and a 404). I also asked for my personal feature, putting the category filter in the URL with useSearchParams. I asked it to explain things I didn't get, like Context and why the URL can hold state.
 - What I kept, changed or rejected, and why: I kept the lab's file structure (hooks, context and pages folders). I used my own three vendors in vendors.json. 
 
+## Week 5
+- Tool(s): Claude
+- What I asked for: Step-by-step help with the Week 5 lab. Connecting CampusEats to my Firebase project with .env.local, AuthProvider and useAuth, the login and register pages with Google sign-in and friendly error messages, protecting the cart and orders with ProtectedRoute, and my personal feature (remember each user's chosen category). I also asked it to explain things I didn't get, like why the cart and orders redirect to login.
+- What I kept, changed or rejected, and why: I kept the lab's file structure and code. I removed the test console.log from main.jsx after checking the project ID. I changed the category filter from the URL to useLocalStorage with the key ce-category-<uid>, and guests are not saved.
+- One thing the AI got wrong and how I fixed it: The Header's Log out ran logout() and then navigate('/'), so logging out from the Cart page sent me to the login page, because ProtectedRoute redirected first. I fixed it by calling navigate('/') before logout().

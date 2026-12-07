@@ -28,3 +28,8 @@
 - What I asked for: Step-by-step help with the Week 5 lab. Connecting CampusEats to my Firebase project with .env.local, AuthProvider and useAuth, the login and register pages with Google sign-in and friendly error messages, protecting the cart and orders with ProtectedRoute, and my personal feature (remember each user's chosen category). I also asked it to explain things I didn't get, like why the cart and orders redirect to login.
 - What I kept, changed or rejected, and why: I kept the lab's file structure and code. I removed the test console.log from main.jsx after checking the project ID. I changed the category filter from the URL to useLocalStorage with the key ce-category-<uid>, and guests are not saved.
 - One thing the AI got wrong and how I fixed it: The Header's Log out ran logout() and then navigate('/'), so logging out from the Cart page sent me to the login page, because ProtectedRoute redirected first. I fixed it by calling navigate('/') before logout().
+
+## Week 6
+- Tool(s): Claude
+- What I asked for: Creating the Firestore database, the services layer and seeding my vendors.json data I also asked for my personal feature (filter by category in the Firestore query)
+- One thing the AI got wrong and how I fixed it: Claude told me the orders collection did not exist yet, but my app was already showing the orders I had placed. The Firebase console page was just out of date. I refreshed it with F5 and the orders collection appeared.

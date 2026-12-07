@@ -35,3 +35,30 @@ const q = category === 'All' ? menuRef : query(menuRef, where('category', '==', 
 ```
 
 If I select "All", it shows all menu items. If I select another category, it only shows items from that category. The filtering is done by Firestore in the query, not in React.
+
+# Week 7 reflection
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+```
+allow update: if signedIn()
+  && resource.data.vendorOwnerUid == request.auth.uid
+  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+```
+
+This rule makes sure only the shop owner can update the order. First, `signedIn()` checks if the user is logged in. Then it checks if the user is the actual owner of the shop. The last part makes sure that only the status can be changed. So other users cannot update the order, and even the owner cannot change things like the price or items.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+| Collection | Who can read?                                                                  | Who can write?                                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`    | The user and admin.                                                            | Users can create their own account and update it, but cannot change their role. Admin can manage it.                                                            |
+| `vendors`  | Everyone can see approved shops. Owners and admin can see their own shops too. | Users can apply for a shop. Owners can update their shop, and admin can manage everything.                                                                      |
+| `menu`     | Everyone can see the menu, even without logging in.                            | Only the shop owner and admin can add, edit or delete menu items.                                                                                               |
+| `orders`   | The student who ordered, the shop owner and admin.                             | Students can place and delete their own orders. Shop owners can change the order status. Students can also change pickup time if the order is still `Received`. |
+
+Basically, the rules make sure users can only access and change things they are supposed to.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+Hiding the buttons doesn't really stop students from changing the menu price. They can still open the browser console and try to change it from there. The buttons only control what they can see in the app. What actually stops them is the Firestore rules. I made it so only the admin and shop owner can change the menu. So if a student tries to change the price, Firestore will block it.
